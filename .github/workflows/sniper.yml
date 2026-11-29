@@ -58,7 +58,7 @@ jobs:
             --availability-domain "SHnb:AP-SINGAPORE-1-AD-1" \
             --compartment-id "ocid1.tenancy.oc1..aaaaaaaatcgkji5ybl3uyonw4qjnc2njvqulqvfgekjpojbq7zr6vg7zvb5a" \
             --shape "VM.Standard.A1.Flex" \
-            --shape-config '{"ocpus": 2, "memoryInGBs": 8}' \
+            --shape-config '{"ocpus": 1, "memoryInGBs": 6}' \
             --image-id "ocid1.image.oc1.ap-singapore-1.aaaaaaaaw75ef2chh5goomskvdznqz36cadczqelqvndbqcozc5icyig57za" \
             --subnet-id "ocid1.subnet.oc1.ap-singapore-1.aaaaaaaatq6ij6sjjytigqjgwpuy3suhjtuvutgiz5onzqxkekuyok7urg2q" \
             --assign-public-ip true \
