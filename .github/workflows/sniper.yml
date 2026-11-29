@@ -1,4 +1,5 @@
 name: OCI ARM Sniper
+
 on:
   schedule:
     - cron: '*/15 * * * *'
@@ -7,6 +8,7 @@ on:
 jobs:
   launch:
     runs-on: ubuntu-latest
+    timeout-minutes: 330
     steps:
       - name: Setup OCI CLI
         run: |
@@ -14,39 +16,39 @@ jobs:
           mkdir -p ~/.oci
           cat <<'EOF' > ~/.oci/oci_api_key.pem
           -----BEGIN PRIVATE KEY-----
-          MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDICOgNwmICAUMl
-          /lmqth6AGwhndjIBPFDANfl1xB12WJBDrzzJ1JmQWIOnUp0VvIzSASOeBTGHwY3t
-          uMEN3I0pVyN/DpSxmFRzrUs+mG1B0mV8EOZ2C0L/y19p4SeZEhERHXyrq9UGvsyD
-          zviwwrVTm2gJOKXIB+r2ugR2x9CFHmMoXdJikC1r1DIE+eKWjuS+qoWREzoZAhq/
-          OCT4wNanYTAC1KgyTg6hrw03L2BhIpXT8Zm4LBpDDzK6IkwES1+ElduVYnd+kHVm
-          d5GBQWK7qBvox7d8jIsNhzkXEcWel8FcAkfPcOWpI7Vu03GzpYKoLGmYg5o57Dd0
-          jyssMRgpAgMBAAECggEAAlVcQ6DTXNuf6WcMq7mhJHRsRiyyS6Jk/MEEbnPBtjo1
-          QJzgNCiHPBBURNTpYTIIYIDD5hmAaOmAmtfPZLaAbQ2Hq/lDEclJnunUGWBU0fI+
-          3dIiphjeiLZaIBWQzS/RRCZYaHZCL2h1YUo+S22SCO4kqgrfoDQ7cPJdj/cnvw3E
-          5ot1ETay8UFwofQPY1l6HKLvmB2yCMMUz6VnGPQA3X0BFiEqkLc7kA2R1o47UeVd
-          VpmGvShOltQ+O2pn32VFM8sVxF53didlJ2ndssOLMZk2MzaGtU/L+tXidmmbbYYo
-          TYm2qIv4V2jPzRUf+2rnJpDbtog0dGfghoxCMMgt0wKBgQDye9uiGzBBhjvsqs+W
-          syR+26ix8rGqt5rtvUa46leecqNZ8dUOhd8w/64NDATisG3N7pBBkuGsAPcJN07L
-          LceYitjyD4ADFpMsxp1xOoCQaBsJP2egZAnYDox5pjzJB0a2drx9AHdkA4Ybxm4c
-          flxWGm7h6i8SV2tMyVupwp3ekwKBgQDTL1GYspukQIxrurUmFFmq/0lox/leVns+
-          LTxZWjkPhf0ZfupFfvW4iQM2tXCErfcsB+qF9bmwWOvF1lPTR6Y8J69UhqS62o8t
-          5lVRH1OBE0orIa55Q4nNEhyi4NGxCU7BqdRgZ0rqKdVzhOzt48k8IpUWCG9S8J+/
-          KYP1mFTn0wKBgQDoBENflQxTZhGonrgKxlbBW4TK4CHH6+6+VEF7Zh94aNCMm6z1
-          PHsW806jBUEXdyFZzk8Rr21nm3TEyLsIBkHZX+G9m78tNUiVq2Wylfu2MSbNbnHF
-          MnOI3ELlk37OC7xJkstAAFY8yHJl2TQ6512KtbgrSlzH/AWbb3/Zq3JLKQKBgGC1
-          vqwqvtPNK4D6E5LIpveDyN5PFYd6Gx4yIPzaMF9HgMx4Llh895H2TJ51IH3iHNrx
-          FRkbmlmDnxUOPXz3xsytb8FJl45qID9ox5FKwzbM2p494mRt5WEf9jUwt1ZXaNWP
-          LE6pfskVN0abjNS0B6eePp/EZRaaUs17+Y4yoE85AoGBAJzCtWaDKIBGp7EH6uwD
-          oXi9GYBHPCF49DGnH3R0oRntR9YVN0d3l3hHwFqBPjlJ5aDUL6BQgUqckJETqCbY
-          qoi9csBkPocZfUy9yRBeoJQbnheOP8DuU5+mLvV17PDkhuJAmq2yjOuBs+XR3Rt9
-          +eYhsBtQS9sjLpJxpljLnt7J
+          MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDE5lq69QUWn3Aw
+          ufdBQiwhIR825CD1ajogW5xWx5fa9FTlxzepQ8oVZbxxojvPzJxAeqUwuWuLZVVQ
+          38Wto7iFr/L2mmPRK9jRpObLvDJjI9RZSuP6osrbExNDGwBweW61uFLSmNo5D2Wh
+          wK4ggNMSIyr31Cy1yu38luL5mFxuDm37iL4XNHUdMKOV24b/P9eYSJHAAVpIoNHC
+          vmVFu+1CcpksRlgbtitpRycwKGtcralIQmNKIMmq1+k4ie59ZFcZwIe/mbKCkgvz
+          Xb0ZQClMwLKHgzOSYSCS0dwLqxtUSfWEXbCDEZCOZjDb8LpZfAccbHkyKn7pOfzU
+          pv5sQQR/AgMBAAECggEAKIzsWJ6Her5BQ7e45Ta0keoZXJuk8gX7jJhxXSnj61Lw
+          fRYHL5PndXqrUZfAy63u7BSWGq/FJ0MqS+qZ8oXKRbYTypfHQNfP4nUclw7eLa6+
+          V9lllEOclXubNvHDqGZJ16DrZbXXE3NJUgO1mLoPPigB/GI1BweQ9bk5a3/mYT+5
+          BAtaNbKe6nxvAYfQQKckUGPv2tM16r3dUYPsDsA5fE1CVP0StP2qrlReRaoHvrTH
+          kCLKrqHX/ZA36/CN88m9XENxeciquDMsUhjRqvY6lP+p7xyd3RspQ7+4Dv59LMTY
+          3lwD9LMrRmeQYSKv6fJW5k9F6uNR4IYKIiqEqHdmwQKBgQDl/+xEymQNaZVCpA4c
+          SAUwtk7INB98xbFJwvSJas2AzDCAw2FlXheXXgK6AhHEKRn9LO3jxig4o57s6bHB
+          ljhTx2wG1lJ5bkK7zh2xrkg316/6I0Q69BrzsrVM9Zu5dNZpYsFQ7nl2G3v0NTnD
+          8/eXcn3BKAju7TdYv27dYmCboQKBgQDbKImYvybFHOf1dU4mtaW45DWHfP3nVl3w
+          JAe841QVURZdLhahB2UJwR+oHEXHX/M5TM8Hjx0avb1i4SXxYKTBVbDlyxlGYLsJ
+          aWpiQPVL43Mas+XOksK07b/QJicgQq/tQh9uOn9olTEVW2A0p13XROj3sLv6i4R/
+          KzpQST6sHwKBgQCcHlR8+Thi1klHm94sGkLTptvhD2hUJEjL/bZJVKK7i15c+MIy
+          sWSoDVsicWcn1JJchNPRKV+B2qZ0v8g11EbVr2bHWVFQNaS8oBMN2XQR26kKzEdz
+          EOD+jE5+N7UFdKZZkHwR+F2f6tX/lOVp+j8UoNV1eDxgGcrYxdB2G2HiIQKBgQCn
+          jnS03eCMb69A0XDw04xiscfjUMLm7fdgNIvd9IhCy/4nO6d9ciPjs026v/LxngBd
+          XMYkZ1y/JzX2tWDHDTapwhQ/fGpUjnwxk/EMMdHZNYq5bbVTnI1UuzkdsS3U0mej
+          JBzXr83dbcNbKsOBPjzW6w6a4Pq3cZfZinlJDNbnzQKBgE5Ks9JGYJ0B1cI4yhFv
+          DTnrOrqteZk+ThGVrJIatGkO1yXa2R/2JHvSWile/3kDVSMdGhsAnV62TPh52jaT
+          SmVqxQ4d2NG1Fl1l0ZFi3aRGlWxqmgUeAPYJFkqHOevh08O6HAtErkirjH8ri0ry
+          F7PrI0Nyskh5i8QTQS61fW66
           -----END PRIVATE KEY-----
           EOF
           chmod 600 ~/.oci/oci_api_key.pem
           cat <<EOF > ~/.oci/config
           [DEFAULT]
           user=ocid1.user.oc1..aaaaaaaasb4pxvipdpp5ekkofbqom2aj7fb6zwn6rmddwtsarvpm7wjptjfa
-          fingerprint=ac:c0:dc:02:21:4c:d4:9d:22:41:33:cb:65:aa:57:67
+          fingerprint=cf:4b:56:a3:c7:8d:ed:4b:4c:a9:ab:91:de:89:37:92
           tenancy=ocid1.tenancy.oc1..aaaaaaaatcgkji5ybl3uyonw4qjnc2njvqulqvfgekjpojbq7zr6vg7zvb5a
           region=ap-singapore-1
           key_file=~/.oci/oci_api_key.pem
@@ -54,13 +56,38 @@ jobs:
 
       - name: Try Launch Instance
         run: |
-          oci compute instance launch \
-            --availability-domain "SHnb:AP-SINGAPORE-1-AD-1" \
-            --compartment-id "ocid1.tenancy.oc1..aaaaaaaatcgkji5ybl3uyonw4qjnc2njvqulqvfgekjpojbq7zr6vg7zvb5a" \
-            --shape "VM.Standard.A1.Flex" \
-            --shape-config '{"ocpus": 1, "memoryInGBs": 6}' \
-            --image-id "ocid1.image.oc1.ap-singapore-1.aaaaaaaaw75ef2chh5goomskvdznqz36cadczqelqvndbqcozc5icyig57za" \
-            --subnet-id "ocid1.subnet.oc1.ap-singapore-1.aaaaaaaatq6ij6sjjytigqjgwpuy3suhjtuvutgiz5onzqxkekuyok7urg2q" \
-            --assign-public-ip true \
-            --display-name "ubuntu-arm-free" \
-            --ssh-authorized-keys-file <(echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOByU2AYT3/oQERSQfeQPiIjj4izd1LjJdtSimWt+qvs adminuser@DEKSTOP") || true
+          set -u
+          while true; do
+            echo "=== Attempt at $(date -u '+%Y-%m-%d %H:%M:%S UTC') ==="
+            set +e
+            OUT=$(oci compute instance launch \
+              --availability-domain "SHnb:AP-SINGAPORE-1-AD-1" \
+              --compartment-id "ocid1.tenancy.oc1..aaaaaaaatcgkji5ybl3uyonw4qjnc2njvqulqvfgekjpojbq7zr6vg7zvb5a" \
+              --shape "VM.Standard.A1.Flex" \
+              --shape-config '{"ocpus": 1, "memoryInGBs": 6}' \
+              --image-id "ocid1.image.oc1.ap-singapore-1.aaaaaaaaw75ef2chh5goomskvdznqz36cadczqelqvndbqcozc5icyig57za" \
+              --subnet-id "ocid1.subnet.oc1.ap-singapore-1.aaaaaaaatq6ij6sjjytigqjgwpuy3suhjtuvutgiz5onzqxkekuyok7urg2q" \
+              --assign-public-ip true \
+              --display-name "ubuntu-arm-free" \
+              --ssh-authorized-keys-file <(echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOByU2AYT3/oQERSQfeQPiIjj4izd1LjJdtSimWt+qvs adminuser@DEKSTOP") 2>&1)
+            RC=$?
+            set -e
+
+            if [ "$RC" -eq 0 ]; then
+              echo "$OUT"
+              echo "Instance created!"
+              exit 0
+            fi
+
+            echo "$OUT"
+            if echo "$OUT" | grep -qiE "TooManyRequests|429"; then
+              echo "Rate limited (429). Sleeping 300s..."
+              sleep 300
+            elif echo "$OUT" | grep -qi "Out of host capacity"; then
+              echo "Capacity full. Sleeping 120s..."
+              sleep 120
+            else
+              echo "Stopping due to non-retryable error."
+              exit 1
+            fi
+          done
